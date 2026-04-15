@@ -27,6 +27,7 @@ function updateTime() {
   const days = Math.floor(hours / 24);
 
   if (diff > 0) {
+    // FUTURE
     if (days > 0) {
       timeRemaining.textContent = `Due in ${days} day${days > 1 ? "s" : ""}`;
     } else if (hours > 0) {
@@ -36,19 +37,30 @@ function updateTime() {
     } else {
       timeRemaining.textContent = "Due now!";
     }
+
   } else {
-    const overdueHours = Math.abs(hours);
-    timeRemaining.textContent = `Overdue by ${overdueHours} hour${overdueHours > 1 ? "s" : ""}`;
+    // OVERDUE (FIXED VERSION)
+    const overdueMinutes = Math.abs(minutes);
+    const overdueHours = Math.floor(overdueMinutes / 60);
+    const overdueDays = Math.floor(overdueHours / 24);
+
+    if (overdueDays > 0) {
+      timeRemaining.textContent = `Overdue by ${overdueDays} day${overdueDays > 1 ? "s" : ""}`;
+    } else if (overdueHours > 0) {
+      timeRemaining.textContent = `Overdue by ${overdueHours} hour${overdueHours > 1 ? "s" : ""}`;
+    } else {
+      timeRemaining.textContent = `Overdue by ${overdueMinutes} minute${overdueMinutes > 1 ? "s" : ""}`;
+    }
   }
 }
 
 // RUN ON LOAD
 updateTime();
 
-// OPTIONAL: UPDATE EVERY 60 SECONDS
+// UPDATE EVERY 60 SECONDS
 setInterval(updateTime, 60000);
 
-// BUTTON ACTIONS (dummy)
+// BUTTON ACTIONS
 document.querySelector('[data-testid="test-todo-edit-button"]')
   .addEventListener("click", () => {
     console.log("Edit clicked");
